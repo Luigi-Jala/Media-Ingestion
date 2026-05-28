@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: media_ingestion_db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: media_db
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  whisper:
+    image: fedirz/faster-whisper-server:latest-cpu
+    container_name: whisper_asr
+    ports:
+      - "8000:8000"
+    environment:
+      - WHISPER_MODEL=base
+    # Note: If you have a GPU, you might want to add deploy/resources here
+
+volumes:
+  postgres_data:

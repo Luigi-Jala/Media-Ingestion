@@ -1,0 +1,7 @@
+google-generativeai
+psycopg2-binary
+pgvector
+pydantic
+python-dotenv
+requests
+moviepy

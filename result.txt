@@ -1,0 +1,264 @@
+PS C:\Users\luigi\Documents\dev\JalaUniversity\Project\MediaIngestion>  python ingestion.py test1.mp4
+C:\Users\luigi\Documents\dev\JalaUniversity\Project\MediaIngestion\utils.py:3: FutureWarning:
+
+All support for the `google.generativeai` package has ended. It will no longer be receiving
+updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+See README for more details:
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+Step 1: Transcribing test1.mp4...
+
+--- FULL TRANSCRIPTION ---
+
+Muy bien. Para recapitular, la idea del capstone de esta materia es, es no dire sencilla, pero es puntual, ¿no? Hacer una migración de un monolito a microservicios, ¿no? Pero tiene sus detallitos, ¿no? Entonces, a grandes rasgos, lo que vamos a tener al final, como producto final es un microservicio con todo lo que conlleva. Bueno, dos, en realidad. Tería lo hacer y el search, ¿no? Pero al menos para el mitrem, hay que tenerlo ser, como microservicio. Entonces, si se acuerdan sus cursos de microservicios, si es que los tomaron antes, ¿no? Cada microservicio tiene que ser autónomo, ¿no? O sea, tiene que gestionar sus propias datos, propias business logic y tener su propia UI. ¿Correcto? ¿Tenemos de tramitación? ¿Fibac? No podemos. Así es, Owen. Owen, por favor. Si puedes tomar un minuto, estaré genial. Ah, genial. Me entro en el botón de mute participante. Excelente. Ahora sí. Entonces, le decía que vamos, el microservicio tiene que seguir todas esas los guidelines para, para que su microservicio como tal, ¿no? Ahora, esto nos va, nos va a tener un montón de problemas. No vamos a ir parte por parte, ¿no? Pero primero, trataremos de entender, ¿no? Y si, y si algo que quieren ustedes aportar, solamente lo lanzan, ¿no? ¿Qué es paperless? Entonces, paperless, lo voy a dibujar con un cuadrado, higuente. No, es un monolito. Básicamente, la idea es que procesa documentos de distintas fuentes, los indexa y nos permite hacer búsqueda sobre él. Es sencillo, ¿no? Ahora, como parte del, del trabajo de la semana uno, entre semana y dos, era discepcionar el monolito. O no discepcionar como tal, sino entenderlo. Ahora, para que un parte de, de este proceso, ¿no? Vamos a hacerlo aquí. Ojo que todo esto es desde mi punto de vista. Si alguien ha podido ver algo más o ha podido decirlo más a más profundidad, sientas libre de portada. Dentro del, de paperless, tenemos una parte exclima ingesta. Tenemos otra parte. ¿Qué es el procesamiento como tal? ¿Lo voy a poner como procesamiento? O consumo, o mejor como consumo, para que vaya con ingesta. Ok, dentro de consumo, lo que tenemos es que hay tres posibles consumidores. Nos recuerda bien los nombres, pero los voy a poner acá. Puede ser el módulo de OCR. Puede ser por el intérprete de emails. O no recuerdo que son uploads. Bueno, el tercero no lo recuerdo bien, pero de que hay tres hay tres, por lo menos hay tres, pero lo que nos importa es este OCR. Los OCRs significan reconocimiento óptico de caracteres y está más o menos acoplado en el monolito. ¿Qué quiere decir? Que dentro del mismo hilo de ejecución va a...
+
+---------------------------
+
+Step 2: Extracting knowledge chunks...
+Extracted 16 chunks:
+  [0] The capstone project for this course involves migrating a monolith to microservices.
+  [1] The final product of the capstone project will be two microservices: one for 'user' and one for 'search'.
+  [2] For the midterm, the 'user' microservice must be completed.
+  [3] Each microservice must be autonomous, managing its own data, business logic, and UI.
+  [4] Paperless is a monolith that processes documents from various sources.
+  [5] Paperless indexes documents.
+  [6] Paperless allows searching over indexed documents.
+  [7] The work for week one and two involved understanding the Paperless monolith.
+  [8] Paperless has an "ingestion" component.
+  [9] Paperless has a "consumption" component.
+  [10] The consumption component of Paperless has three possible consumers.
+  [11] One consumer in the Paperless consumption component is the OCR module.
+  [12] Another consumer in the Paperless consumption component is the email interpreter.
+  [13] The third consumer in the Paperless consumption component is related to uploads.
+  [14] OCR stands for Optical Character Recognition.
+  [15] The OCR module in Paperless is somewhat coupled within the monolith.
+
+Step 3 & 4: Vectorizing and storing chunks...
+ Processing chunk 1/16...
+ Processing chunk 2/16...
+ Processing chunk 3/16...
+ Processing chunk 4/16...
+ Processing chunk 5/16...
+ Processing chunk 6/16...
+ Processing chunk 7/16...
+ Processing chunk 8/16...
+ Processing chunk 9/16...
+ Processing chunk 10/16...
+ Processing chunk 11/16...
+ Processing chunk 12/16...
+ Processing chunk 13/16...
+ Processing chunk 14/16...
+ Processing chunk 15/16...
+ Processing chunk 16/16...
+Ingestion completed successfully.
+
+
+
+PS C:\Users\luigi\Documents\dev\JalaUniversity\Project\MediaIngestion> python .\inspect_db.py
+
+==================================================
+DATABASE CONTENT INSPECTOR
+==================================================
+Total chunks stored: 16
+Sources processed: ['test1.mp4']
+--------------------------------------------------
+ID: 1 | Source: test1.mp4 | Order: 0
+Content: The capstone project for this course involves migrating a monolith to microservices.
+Vector (First 10 values): [-0.011773691, 0.021299364, -0.029659646, 0.017849993, 0.0015946707, 0.0051262276, -0.0012240905, -0.010284976, 0.019188698, -0.03424372]
+------------------------------
+ID: 2 | Source: test1.mp4 | Order: 1
+Content: The final product of the capstone project will be two microservices: one for 'user' and one for 'sea...
+Vector (First 10 values): [-0.017784499, 0.02596554, -0.023774436, 0.02123026, -0.000548879, -0.014547708, -0.0031692244, -0.013820648, 0.00057673216, -0.04085168]
+------------------------------
+ID: 3 | Source: test1.mp4 | Order: 2
+Content: For the midterm, the 'user' microservice must be completed.
+Vector (First 10 values): [-0.011985596, 0.02104469, -0.0015691762, 0.018451637, 0.0011549366, -0.0009650609, 0.009441764, -0.0029642766, 0.0210505, -0.045059614]
+------------------------------
+ID: 4 | Source: test1.mp4 | Order: 3
+Content: Each microservice must be autonomous, managing its own data, business logic, and UI.
+Vector (First 10 values): [-0.0030599004, 0.00880707, -0.021291083, 0.008866327, 0.005604437, -4.4619912e-05, 0.0004788268, -0.004884457, 0.011218163, -0.04068991]
+------------------------------
+ID: 5 | Source: test1.mp4 | Order: 4
+Content: Paperless is a monolith that processes documents from various sources.
+Vector (First 10 values): [0.014745254, 0.005161965, -0.0041963533, 0.028610801, -0.0033365514, 0.007375239, 0.005024431, -0.004394269, 0.021760557, -0.038193457]
+------------------------------
+ID: 6 | Source: test1.mp4 | Order: 5
+Content: Paperless indexes documents.
+Vector (First 10 values): [0.022545775, -0.01388922, -0.0055395956, 0.017805519, -0.004161663, -0.0100763235, -0.025965175, 0.012604747, -0.0056468598, -0.03282502]
+------------------------------
+ID: 7 | Source: test1.mp4 | Order: 6
+Content: Paperless allows searching over indexed documents.
+Vector (First 10 values): [0.019225514, -0.007998733, -0.004342991, 0.010933144, -0.0042330623, -0.015787294, -0.021550542, 0.022068392, 0.00844467, -0.04410125]
+------------------------------
+ID: 8 | Source: test1.mp4 | Order: 7
+Content: The work for week one and two involved understanding the Paperless monolith.
+Vector (First 10 values): [0.008427579, 0.0037441405, -0.0030766185, 0.017672362, -0.008349427, 0.0057301866, -0.012368371, 0.0053249104, 0.031498034, -0.047016546]
+------------------------------
+ID: 9 | Source: test1.mp4 | Order: 8
+Content: Paperless has an "ingestion" component.
+Vector (First 10 values): [-0.0071466845, -0.012123295, -0.014821736, 0.013182233, -0.007115905, -0.009104594, 0.00067993824, -0.0023630748, -0.0066395644, -0.034442365]
+------------------------------
+ID: 10 | Source: test1.mp4 | Order: 9
+Content: Paperless has a "consumption" component.
+Vector (First 10 values): [0.015728474, -0.01786792, -0.0064967573, -0.00082494254, -0.012004289, 0.000544347, -0.012962563, -0.01411867, -0.0015354365, -0.048173785]
+------------------------------
+ID: 11 | Source: test1.mp4 | Order: 10
+Content: The consumption component of Paperless has three possible consumers.
+Vector (First 10 values): [0.0058379974, -0.009043155, -0.005362142, 8.3042214e-05, 0.0055214628, -0.017447302, 0.0016932588, -0.0056751515, 0.017806673, -0.040782243]
+------------------------------
+ID: 12 | Source: test1.mp4 | Order: 11
+Content: One consumer in the Paperless consumption component is the OCR module.
+Vector (First 10 values): [0.00090980687, -0.004254566, 0.0029253107, 0.008876339, 0.013378712, -0.026317587, 0.007006318, -0.0013081648, 0.016552694, -0.03332837]
+------------------------------
+ID: 13 | Source: test1.mp4 | Order: 12
+Content: Another consumer in the Paperless consumption component is the email interpreter.
+Vector (First 10 values): [0.017300872, -0.013081689, 0.003053756, -0.0035969696, 7.18349e-05, -0.018067546, 0.0059182295, -0.0041233087, 0.018136268, -0.037531234]
+------------------------------
+ID: 14 | Source: test1.mp4 | Order: 13
+Content: The third consumer in the Paperless consumption component is related to uploads.
+Vector (First 10 values): [0.0022839834, -0.012099977, 0.00107152, 0.005066711, 0.011329572, -0.014408055, 0.008371134, -0.004615506, 0.018253483, -0.044609465]
+------------------------------
+ID: 15 | Source: test1.mp4 | Order: 14
+Content: OCR stands for Optical Character Recognition.
+Vector (First 10 values): [0.000101852325, 0.033541825, 0.013084755, -0.0004846611, 0.010108512, -0.029314715, -0.003777138, 0.010837795, 0.004773349, -0.028788673]
+------------------------------
+ID: 16 | Source: test1.mp4 | Order: 15
+Content: The OCR module in Paperless is somewhat coupled within the monolith.
+Vector (First 10 values): [-0.009382416, 0.009306009, 0.0030733645, 0.023498233, 0.017648647, -0.0042055217, 0.0027877467, 0.003968028, 0.017537236, -0.025524743]
+------------------------------
+==================================================
+
+
+
+
+PS C:\Users\luigi\Documents\dev\JalaUniversity\Project\MediaIngestion> python generation.py "Arquitectura de microservicios"
+C:\Users\luigi\Documents\dev\JalaUniversity\Project\MediaIngestion\generation.py:3: FutureWarning:
+
+All support for the `google.generativeai` package has ended. It will no longer be receiving
+updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+See README for more details:
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+
+Step 1 & 2: Vectorizing user prompt: 'Arquitectura de microservicios'...
+ [Query Vector] Dim: 3072 | Sample: [-0.010066029, 0.019517085, 0.0026030524, 0.013598791, 0.01767176, ...]
+
+Step 3: Searching for similar chunks in the database (RAG)...
+FOUND 10 RELEVANT CHUNKS:
+------------------------------
+Result #1 [Ingestion Order: 3] | Cosine Distance: 0.3087:
+Content: Each microservice must be autonomous, managing its own data, business logic, and UI.
+------------------------------
+Result #2 [Ingestion Order: 0] | Cosine Distance: 0.3253:
+Content: The capstone project for this course involves migrating a monolith to microservices.
+------------------------------
+Result #3 [Ingestion Order: 1] | Cosine Distance: 0.3543:
+Content: The final product of the capstone project will be two microservices: one for 'user' and one for 'search'.
+------------------------------
+Result #4 [Ingestion Order: 2] | Cosine Distance: 0.4165:
+Content: For the midterm, the 'user' microservice must be completed.
+------------------------------
+Result #5 [Ingestion Order: 4] | Cosine Distance: 0.4361:
+Content: Paperless is a monolith that processes documents from various sources.
+------------------------------
+Result #6 [Ingestion Order: 15] | Cosine Distance: 0.4470:
+Content: The OCR module in Paperless is somewhat coupled within the monolith.
+------------------------------
+Result #7 [Ingestion Order: 11] | Cosine Distance: 0.4587:
+Content: One consumer in the Paperless consumption component is the OCR module.
+------------------------------
+Result #8 [Ingestion Order: 7] | Cosine Distance: 0.4637:
+Content: The work for week one and two involved understanding the Paperless monolith.
+------------------------------
+Result #9 [Ingestion Order: 13] | Cosine Distance: 0.4836:
+Content: The third consumer in the Paperless consumption component is related to uploads.
+------------------------------
+Result #10 [Ingestion Order: 10] | Cosine Distance: 0.4850:
+Content: The consumption component of Paperless has three possible consumers.
+------------------------------
+
+Step 4: Generating quiz using LLM...
+
+==================================================
+FINAL PROMPT SENT TO LLM:
+==================================================
+
+    You are an expert educator. Based on the following context extracted from a class,
+    generate a quiz with 5 multiple-choice questions about 'Arquitectura de microservicios'.
+
+    Context:
+    - Each microservice must be autonomous, managing its own data, business logic, and UI.
+- The capstone project for this course involves migrating a monolith to microservices.
+- The final product of the capstone project will be two microservices: one for 'user' and one for 'search'.
+- For the midterm, the 'user' microservice must be completed.
+- Paperless is a monolith that processes documents from various sources.
+- The OCR module in Paperless is somewhat coupled within the monolith.
+- One consumer in the Paperless consumption component is the OCR module.
+- The work for week one and two involved understanding the Paperless monolith.
+- The third consumer in the Paperless consumption component is related to uploads.
+- The consumption component of Paperless has three possible consumers.
+
+    Instructions:
+    1. Each question must have 4 options (A, B, C, D).
+    2. Indicate the correct answer for each question.
+    3. Ensure the questions are directly based on the provided context.
+    4. If there isn't enough information in the context to create 5 questions, create as many as you can.
+
+    Output the quiz in a clear Markdown format.
+
+==================================================
+
+
+--- GENERATED QUIZ ---
+
+Aquí tienes un quiz de 5 preguntas de opción múltiple sobre 'Arquitectura de microservicios', basado en el contexto proporcionado:
+
+---
+
+## Quiz: Arquitectura de Microservicios
+
+1.  Según el contexto, ¿cuál es una característica fundamental de un microservicio?
+    A) Debe estar estrechamente acoplado con otros servicios.
+    B) Debe ser parte de una base de datos centralizada y compartida.
+    C) Debe ser autónomo, gestionando sus propios datos, lógica de negocio y UI.
+    D) Debe priorizar la integración de todas las funcionalidades en una única interfaz de usuario.
+
+    **Respuesta Correcta: C**
+
+2.  ¿Cuál es el objetivo principal del proyecto final (capstone project) de este curso?
+    A) Desarrollar un nuevo sistema monolítico para el procesamiento de documentos.
+    B) Estudiar la estructura interna del monolito Paperless sin realizar cambios.
+    C) Migrar una aplicación monolítica existente a una arquitectura de microservicios.
+    D) Crear únicamente el microservicio de 'usuario' como un proyecto independiente.
+
+    **Respuesta Correcta: C**
+
+3.  ¿Cuáles son los dos microservicios específicos que se desarrollarán como producto final del proyecto del curso?
+    A) El módulo OCR y el componente de consumo.
+    B) El microservicio de 'user' y el microservicio de 'search'.
+    C) El monolito Paperless y su componente de cargas (uploads).
+    D) Los tres consumidores del componente de consumo de Paperless.
+
+    **Respuesta Correcta: B**
+
+4.  ¿Qué problema se destaca en el contexto con respecto al módulo OCR dentro del monolito Paperless?
+    A) Es un componente completamente independiente y autónomo.
+    B) Está programado para ser el primer microservicio en ser completado.
+    C) Está algo acoplado dentro del monolito.
+    D) Gestiona su propia interfaz de usuario de forma completamente separada.
+
+    **Respuesta Correcta: C**
+
+5.  Según el plan del curso, ¿qué microservicio debe estar completado para el examen de mitad de curso (midterm)?
+    A) El microservicio de 'search'.
+    B) El microservicio de 'OCR'.
+    C) El microservicio relacionado con 'uploads'.
+    D) El microservicio de 'user'.
+
+    **Respuesta Correcta: D**
+
+---
