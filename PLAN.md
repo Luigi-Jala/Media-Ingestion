@@ -62,11 +62,12 @@ The goal of this flow is to generate relevant quiz questions based on a user's t
 ## Technical Stack (Finalized)
 
 *   **Language:** Python 3.10+
-*   **AI Provider:** Google Gemini (API)
-    *   **LLM:** `gemini-2.5-flash` for chunking and quiz generation.
-    *   **Embeddings:** `gemini-embedding-2` (3072 dimensions).
+*   **AI Provider:** Local LLM via **Ollama** (Docker)
+    *   **LLM:** `llama3.2` (3B) for chunking and quiz generation.
+    *   **Embeddings:** `nomic-embed-text` (768 dimensions).
 *   **Infrastructure (Docker):**
     *   **Database:** PostgreSQL 16 + `pgvector`.
     *   **ASR:** Whisper ASR API (e.g., `fedirz/faster-whisper-server`).
+    *   **LLM Engine:** Ollama with GPU Support.
 *   **Orchestration:** Docker Compose.
 

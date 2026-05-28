@@ -20,7 +20,23 @@ services:
       - "8000:8000"
     environment:
       - WHISPER_MODEL=base
-    # Note: If you have a GPU, you might want to add deploy/resources here
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
 
 volumes:
   postgres_data:
+  ollama_data:

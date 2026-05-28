@@ -36,7 +36,7 @@ def init_db():
         CREATE TABLE IF NOT EXISTS chunks (
             id SERIAL PRIMARY KEY,
             content TEXT NOT NULL,
-            vector vector(3072), -- Gemini embedding dimension is 3072 for gemini-embedding-2
+            vector vector(768), -- nomic-embed-text dimension is 768
             source_id TEXT,
             "order" INTEGER
         )

@@ -1,8 +1,7 @@
 import sys
 import os
-import google.generativeai as genai
 from database import get_connection
-from utils import get_embedding
+from utils import get_embedding, generate_text
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -46,7 +45,6 @@ def generate_quiz(user_topic: str, num_questions: int = 5):
     print("\nStep 4: Generating quiz using LLM...")
     context_text = "\n".join([f"- {c}" for c in context_chunks])
     
-    model = genai.GenerativeModel("gemini-2.5-flash")
     prompt = f"""
     You are an expert educator. Based on the following context extracted from a class, 
     generate a quiz with {num_questions} multiple-choice questions about '{user_topic}'.
@@ -69,10 +67,10 @@ def generate_quiz(user_topic: str, num_questions: int = 5):
     print(prompt)
     print("="*50 + "\n")
     
-    response = model.generate_content(prompt)
+    quiz_text = generate_text(prompt, system_prompt="You are an expert educator.")
     print("\n--- GENERATED QUIZ ---\n")
-    print(response.text)
-    return response.text
+    print(quiz_text)
+    return quiz_text
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
